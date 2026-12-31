@@ -1,0 +1,84 @@
+name: VirusTotal Release Scan
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to scan (e.g. 5.15.4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  virustotal_scan:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || (!github.event.release.prerelease && !github.event.release.draft)
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
+    steps:
+      - name: Checkout rc-store
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download release binaries
+        run: |
+          mkdir -p "$RUNNER_TEMP/vt-assets"
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir "$RUNNER_TEMP/vt-assets"
+
+      - name: Scan assets with VirusTotal
+        run: |
+          shopt -s nullglob nocaseglob
+          files=()
+          for f in "$RUNNER_TEMP/vt-assets"/*.{apk,exe}; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No release binaries matched scan patterns for $RELEASE_TAG."
+            exit 0
+          fi
+          node scripts/virustotal-scan.mjs \
+            --files "${files[@]}" \
+            --markdown-out "$RUNNER_TEMP/vt-report.md" \
+            --json-out "$RUNNER_TEMP/vt-report.json" \
+            --timeout-sec 180 \
+            --poll-interval-sec 20
+
+      - name: Update release notes with VirusTotal table
+        run: |
+          if [ ! -s "$RUNNER_TEMP/vt-report.md" ]; then
+            echo "No VirusTotal report generated; skipping release notes update."
+            exit 0
+          fi
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq '.body // ""' > "$RUNNER_TEMP/current-notes.md"
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            import { mergeNotesWithVtSection } from './scripts/virustotal-scan.mjs';
+            const current = fs.readFileSync(process.env.RUNNER_TEMP + '/current-notes.md', 'utf8');
+            const section = fs.readFileSync(process.env.RUNNER_TEMP + '/vt-report.md', 'utf8').trim();
+            const merged = mergeNotesWithVtSection(current, section);
+            fs.writeFileSync(process.env.RUNNER_TEMP + '/updated-notes.md', merged + '\n', 'utf8');
+          "
+          gh release edit "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --notes-file "$RUNNER_TEMP/updated-notes.md"
+          cat "$RUNNER_TEMP/vt-report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload VirusTotal JSON summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: virustotal-${{ env.RELEASE_TAG }}
+          path: ${{ runner.temp }}/vt-report.json
+          if-no-files-found: ignore
