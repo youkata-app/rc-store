@@ -1,0 +1,18 @@
+{
+  "update": "1.0-261231",
+  "appnum": 1000,
+  "appver": "1.0.0",
+  "appsize": "TBD",
+  "appurl": "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.0/downloads/youkata-1.0.0-release.apk",
+  "appurls": [
+    "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.0/downloads/youkata-1.0.0-release.apk",
+    "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-release.apk",
+    "https://git.jitendhull.qzz.io/jitendhull/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-release.apk"
+  ],
+  "winnum": 1000,
+  "winurl": "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe",
+  "winurls": [
+    "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe"
+  ],
+  "appnote": "Youkata v1.0.0 — First stable public release."
+}
