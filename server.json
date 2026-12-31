@@ -14,5 +14,22 @@
   "winurls": [
     "https://github.com/demisenode/rc-store/releases/download/5.15.4/5.15.4-x64.exe"
   ],
-  "appnote": "What's New in v5.15.4:\n- Auto Source Default: promoted Auto Source and Movies & TV to the main sidebar and set Auto Source as the default provider\n- Subtitle Fixes: fixed variable font outline rendering (paint-order), timeline scrub dialogue lookup, and multi-track subtitle selection\n- Android TV Stability: hardened low-RAM memory usage with largeHeap and bounded buffers\n- Playback & Integrations: updated Movie/TV and anime providers, Trakt pairing notice, and TMDB/AniList/MAL progress bars\n- Windows Desktop: added automatic in-app update checking and installer support"
+  "appnote": "What's New in v5.15.4:\n- Auto Source Default: promoted Auto Source and Movies & TV to the main sidebar and set Auto Source as the default provider\n- Subtitle Fixes: fixed variable font outline rendering (paint-order), timeline scrub dialogue lookup, and multi-track subtitle selection\n- Android TV Stability: hardened low-RAM memory usage with largeHeap and bounded buffers\n- Playback & Integrations: updated Movie/TV and anime providers, Trakt pairing notice, and TMDB/AniList/MAL progress bars\n- Windows Desktop: added automatic in-app update checking and installer support",
+  "transition": {
+    "enabled": true,
+    "campaignId": 1,
+    "title": "AnimeTV is becoming Youkata",
+    "body": "AnimeTV has reached its final version and will not receive further updates.\n\nYoukata is our new and improved app. You can install Youkata now alongside AnimeTV — both apps work independently.",
+    "youkata": {
+      "packageName": "com.jaggudon.youkata",
+      "versionName": "1.0.0",
+      "versionCode": 1000,
+      "minSdk": 22,
+      "apkUrl": "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-release.apk",
+      "sha256": "a1b76e82ff79283f18fdd78452603674ad43ab9098f64dab85ca2aeb4ff4b925",
+      "certSha256": "67b18e8e9cf467c7eda66dd4b860076be31346260bceb03c67d40502f92e4c4a",
+      "sizeBytes": 7873896,
+      "releasePageUrl": "https://github.com/youkata-app/rc-store/releases/tag/youkata-1.0.0"
+    }
+  }
 }
