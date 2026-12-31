@@ -2,7 +2,7 @@
   "update": "1.0-261231",
   "appnum": 1000,
   "appver": "1.0.0",
-  "appsize": "TBD",
+  "appsize": "7.5 MB",
   "appurl": "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.0/downloads/youkata-1.0.0-release.apk",
   "appurls": [
     "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.0/downloads/youkata-1.0.0-release.apk",
@@ -14,5 +14,5 @@
   "winurls": [
     "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe"
   ],
-  "appnote": "Youkata v1.0.0 — First stable public release."
+  "appnote": "What's New in Youkata v1.0.0:\n- First stable public release of Youkata (com.jaggudon.youkata), signed with a dedicated RSA-4096 release keystore.\n- First-run setup experience (OOBE) with dashboard layout selection, genres, and source preferences.\n- Cinema Home dashboard with multi-rail mixed anime, movies, and TV discovery plus Browse menus.\n- Sources & Priority hub to reorder and toggle Auto Source providers and per-source server priorities.\n- Styled ASS/SSA subtitle overlay with RAM-based quality tiers, positioning, stacking, and karaoke improvements.\n- Movies & TV expanded source support, preferred audio selection on startup, and improved 2D D-pad navigation.\n- Multi-host update failover across GitLab, GitHub, and Forgejo rc-store mirrors.\n- Note: Android beta testers must uninstall the old debug-signed build once before installing v1.0.0."
 }
