@@ -9,10 +9,10 @@
     "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.1/youkata-1.0.1-release.apk",
     "https://git.jitendhull.qzz.io/jitendhull/rc-store/releases/download/youkata-1.0.1/youkata-1.0.1-release.apk"
   ],
-  "winnum": 1000,
-  "winurl": "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe",
+  "winnum": 1001,
+  "winurl": "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.1/youkata-1.0.1-setup.exe",
   "winurls": [
-    "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe"
+    "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.1/youkata-1.0.1-setup.exe"
   ],
   "appnote": "What's New in Youkata v1.0.1:\n- Parental controls now check Kitsu and MAL ratings (with session caching and popup prefetch) instead of Jikan, block isAdult titles, and filter home rows for restricted profiles.\n- Removed remaining dead Jikan calls in Miruro and Anikoto popups so rating badges load properly.\n- Smoothed up/down D-pad navigation on TV (translate3d, eased scroll transition even in performance mode, deferred section loads).\n- Added AniList 429 retry handling, cache-first loading, request deduplication, and queue spacing.\n- Fixed subtitle language matching, leftover HTML tags, and simultaneous cue capping.\n- Fixed content rating label parsing (18+, TV-MA, No Limitation) and MAL NSFW flag handling.\n- Fixed playback issues across Anikoto, Cinezo, Movy, and Movies, plus Windows config writes on exit.\n- Added a Support on Ko-Fi QR button in Settings > About."
 }
