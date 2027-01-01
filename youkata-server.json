@@ -1,18 +1,18 @@
 {
-  "update": "1.0-261231",
-  "appnum": 1000,
-  "appver": "1.0.0",
+  "update": "1.0-270101",
+  "appnum": 1001,
+  "appver": "1.0.1",
   "appsize": "7.5 MB",
-  "appurl": "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.0/downloads/youkata-1.0.0-release.apk",
+  "appurl": "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.1/downloads/youkata-1.0.1-release.apk",
   "appurls": [
-    "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.0/downloads/youkata-1.0.0-release.apk",
-    "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-release.apk",
-    "https://git.jitendhull.qzz.io/jitendhull/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-release.apk"
+    "https://gitlab.com/jitendhull/rc-store/-/releases/youkata-1.0.1/downloads/youkata-1.0.1-release.apk",
+    "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.1/youkata-1.0.1-release.apk",
+    "https://git.jitendhull.qzz.io/jitendhull/rc-store/releases/download/youkata-1.0.1/youkata-1.0.1-release.apk"
   ],
   "winnum": 1000,
   "winurl": "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe",
   "winurls": [
     "https://github.com/youkata-app/rc-store/releases/download/youkata-1.0.0/youkata-1.0.0-setup.exe"
   ],
-  "appnote": "What's New in Youkata v1.0.0:\n- First stable public release of Youkata (com.jaggudon.youkata), signed with a dedicated RSA-4096 release keystore.\n- First-run setup experience (OOBE) with dashboard layout selection, genres, and source preferences.\n- Cinema Home dashboard with multi-rail mixed anime, movies, and TV discovery plus Browse menus.\n- Sources & Priority hub to reorder and toggle Auto Source providers and per-source server priorities.\n- Styled ASS/SSA subtitle overlay with RAM-based quality tiers, positioning, stacking, and karaoke improvements.\n- Movies & TV expanded source support, preferred audio selection on startup, and improved 2D D-pad navigation.\n- Multi-host update failover across GitLab, GitHub, and Forgejo rc-store mirrors.\n- Note: Android beta testers must uninstall the old debug-signed build once before installing v1.0.0."
+  "appnote": "What's New in Youkata v1.0.1:\n- Parental controls now check Kitsu and MAL ratings (with session caching and popup prefetch) instead of Jikan, block isAdult titles, and filter home rows for restricted profiles.\n- Removed remaining dead Jikan calls in Miruro and Anikoto popups so rating badges load properly.\n- Smoothed up/down D-pad navigation on TV (translate3d, eased scroll transition even in performance mode, deferred section loads).\n- Added AniList 429 retry handling, cache-first loading, request deduplication, and queue spacing.\n- Fixed subtitle language matching, leftover HTML tags, and simultaneous cue capping.\n- Fixed content rating label parsing (18+, TV-MA, No Limitation) and MAL NSFW flag handling.\n- Fixed playback issues across Anikoto, Cinezo, Movy, and Movies, plus Windows config writes on exit.\n- Added a Support on Ko-Fi QR button in Settings > About."
 }
